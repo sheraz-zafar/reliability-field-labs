@@ -1,0 +1,7 @@
+[package]
+name = "replay-checkpoint"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "replay_checkpoint.rs"
