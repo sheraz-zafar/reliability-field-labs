@@ -1,6 +1,6 @@
 # Reliability Field Labs
 
-Two small runnable examples of failures that can happen after a system ships. Both use synthetic workloads and only standard libraries.
+Five runnable references for the failures that happen after a system ships, from backend admission to mobile state. All examples use synthetic workloads. [Jump to the mobile labs](#mobile-labs).
 
 ## 01 · Go: A timeout does not free capacity
 
@@ -41,5 +41,21 @@ rustc --edition=2021 --test replay_checkpoint.rs -o /tmp/replay-tests
 ```
 
 The [implementation and tests](replay_checkpoint.rs) cover duplicates, a staggered completion order, restart, bounded buffering, maximum offset, and all 24 permutations of a four-offset stream.
+
+## Mobile labs
+
+Download and extract the [mobile source and test bundle](mobile-reliability-labs.zip) for the native project layouts, manifests and test commands. The examples do not require a server; tests run without a physical device.
+
+### 03 · Kotlin: A save finishes after you type again
+
+[Draft sync state machine and six scenarios](DraftSync.kt). An acknowledgement marks only the snapshot that was sent as saved. New edits stay pending, a retry repeats the original request key and payload, and a real revision conflict stops writes until the user chooses a version. This JVM reference keeps state in memory; process-death recovery needs persistence and server-side idempotency.
+
+### 04 · React Native: Cancel the old request, but distrust late replies
+
+[Search screen](SearchScreen.tsx) and [component tests](SearchScreen.test.tsx). Cancelling the transport helps, but it cannot guarantee that an older result never arrives. The screen pairs abort with a request generation check. Tests cover stale results, clearing while pending, error recovery, and unmount. The screen uses a synthetic transport; bundle includes a pinned test project, not a device binary.
+
+### 05 · Flutter: A failed write shouldn't undo newer taps
+
+[Optimistic quantity widget](QuantityRepair.dart) and [widget tests](QuantityRepair.test.dart). The UI applies intent immediately, sends one absolute-value write at a time, skips superseded values, and rolls back only the latest definitively rejected write. This does not model ambiguous network timeouts or offline persistence.
 
 **Maintainer:** [Sheraz Zafar](https://www.sherazdevsolutions.com/) · Senior Full-Stack & Systems Engineer. These are open-source references, not client code or claims of commercial deployment.
