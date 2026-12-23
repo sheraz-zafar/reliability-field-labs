@@ -1,0 +1,15 @@
+[package]
+name = "fenced-worker-lease-lab"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A deterministic model of lease fencing for distributed job workers"
+
+[dependencies]
+
+[lib]
+path = "lib.rs"
+
+[[bin]]
+name = "fenced-worker-lease-lab"
+path = "main.rs"
